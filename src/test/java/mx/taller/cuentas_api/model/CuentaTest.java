@@ -6,6 +6,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import mx.taller.cuentas_api.exception.DatoInvalidoException;
+
 class CuentaTest {
 
     private Cuenta cuenta;
@@ -28,6 +30,17 @@ void crearCuentaNueva() {
         () -> assertEquals("1000000000", cuenta.getNumero()),
         () -> assertEquals("Ana López", cuenta.getTitular()),
         () -> assertSaldo("100.00")
+    );
+}
+
+@Test
+@DisplayName("R1: Titular vacío o nulo lanza DatoInvalidoException")
+void titularVacioONulo() {
+    assertAll(
+        () -> assertThrows(DatoInvalidoException.class,
+            () -> new Cuenta("1000000000", null, new BigDecimal("100.00"))),
+        () -> assertThrows(DatoInvalidoException.class,
+            () -> new Cuenta("1000000000", "   ", new BigDecimal("100.00")))
     );
 }
 }
