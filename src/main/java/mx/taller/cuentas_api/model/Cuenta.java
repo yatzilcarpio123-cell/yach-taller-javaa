@@ -11,8 +11,10 @@ public class Cuenta {
     private BigDecimal saldo;
 
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
-        // Vacío a propósito para que falle en Rojo
-    }
+    this.numero = numero;
+    this.titular = titular;
+    this.saldo = saldoInicial;
+}
 
     public void setId(Long id) {
         this.id = id;
