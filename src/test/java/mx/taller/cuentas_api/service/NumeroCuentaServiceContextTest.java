@@ -31,4 +31,5 @@ class NumeroCuentaServiceContextTest {
         String numero = numeroCuentaService.siguiente();
         assertTrue(numero.matches("\\d{10}"));
     }
+
 }
