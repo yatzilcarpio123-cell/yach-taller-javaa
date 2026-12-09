@@ -101,4 +101,11 @@ void cargarMontoMayorAlSaldoLanzaExcepcion() {
 void cuentaNuevaNaceActiva() {
     assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
 }
+
+@Test
+@DisplayName("bloquear cambia el estatus de la cuenta a BLOQUEADA")
+void bloquearCambiaEstatusABloqueada() {
+    cuenta.bloquear();
+    assertEquals(EstatusCuenta.BLOQUEADA, cuenta.getEstatus());
+}
 }
