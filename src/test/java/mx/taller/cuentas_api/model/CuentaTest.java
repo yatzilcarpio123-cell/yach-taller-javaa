@@ -84,4 +84,13 @@ void cargarCeroONegativoLanzaExcepcion() {
         () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
     );
 }
+
+@Test
+@DisplayName("cargar más del saldo disponible lanza SaldoInsuficienteException y no cambia el saldo")
+void cargarMontoMayorAlSaldoLanzaExcepcion() {
+    assertAll(
+        () -> assertThrows(SaldoInsuficienteException.class, () -> cuenta.cargar(new BigDecimal("100.01"))),
+        () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
+    );
+}
 }
