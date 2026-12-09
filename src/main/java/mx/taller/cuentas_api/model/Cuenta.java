@@ -50,5 +50,6 @@ public void bloquear() {
 }
 
 public void desbloquear() {
+    this.estatus = EstatusCuenta.ACTIVA;
 }
 }
