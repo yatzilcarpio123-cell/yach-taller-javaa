@@ -28,5 +28,6 @@ public class Cuenta {
         this.id = id;
     }
     public void abonar(BigDecimal monto) {
+    this.saldo = this.saldo.add(monto);
 }
 }
