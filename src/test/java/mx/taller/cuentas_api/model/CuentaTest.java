@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import mx.taller.cuentas_api.exception.CuentaBloqueadaException;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
@@ -116,4 +117,14 @@ void desbloquearDevuelveEstatusAActiva() {
     cuenta.desbloquear();
     assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
 }
+
+@Test
+@DisplayName("abonar en cuenta bloqueada lanza CuentaBloqueadaException y no cambia el saldo")
+void abonarEnCuentaBloqueadaLanzaExcepcion() {
+    cuenta.bloquear();
+    assertAll(
+        () -> assertThrows(CuentaBloqueadaException.class, () -> cuenta.abonar(new BigDecimal("50.00"))),
+        () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
+    );
+    }   
 }
