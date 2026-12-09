@@ -108,4 +108,12 @@ void bloquearCambiaEstatusABloqueada() {
     cuenta.bloquear();
     assertEquals(EstatusCuenta.BLOQUEADA, cuenta.getEstatus());
 }
+
+@Test
+@DisplayName("desbloquear devuelve el estatus de la cuenta a ACTIVA")
+void desbloquearDevuelveEstatusAActiva() {
+    cuenta.bloquear();
+    cuenta.desbloquear();
+    assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
+}
 }
