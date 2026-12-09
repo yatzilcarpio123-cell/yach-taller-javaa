@@ -67,4 +67,11 @@ void abonarCeroONegativoLanzaExcepcion() {
         () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
     );
 }
+
+@Test
+@DisplayName("cargar disminuye el saldo cuando el monto es positivo")
+void cargarDisminuyeElSaldo() {
+    cuenta.cargar(new BigDecimal("30.00"));
+    assertEquals(0, new BigDecimal("70.00").compareTo(cuenta.getSaldo()));
+}
 }
