@@ -46,5 +46,6 @@ public void cargar(BigDecimal monto) {
     this.saldo = this.saldo.subtract(monto);
 }
 public void bloquear() {
+    this.estatus = EstatusCuenta.BLOQUEADA;
 }
 }
