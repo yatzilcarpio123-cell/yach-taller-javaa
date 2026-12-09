@@ -26,6 +26,7 @@ public class Cuenta {
         this.numero = numero;
         this.titular = titular;
         this.saldo = saldoInicial;
+        this.estatus = EstatusCuenta.ACTIVA;
     }
 
     public void setId(Long id) {
