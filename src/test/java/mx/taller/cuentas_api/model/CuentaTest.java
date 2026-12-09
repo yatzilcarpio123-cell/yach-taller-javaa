@@ -74,4 +74,14 @@ void cargarDisminuyeElSaldo() {
     cuenta.cargar(new BigDecimal("30.00"));
     assertEquals(0, new BigDecimal("70.00").compareTo(cuenta.getSaldo()));
 }
+
+@Test
+@DisplayName("cargar cero o negativo lanza MontoInvalidoException y no cambia el saldo")
+void cargarCeroONegativoLanzaExcepcion() {
+    assertAll(
+        () -> assertThrows(MontoInvalidoException.class, () -> cuenta.cargar(BigDecimal.ZERO)),
+        () -> assertThrows(MontoInvalidoException.class, () -> cuenta.cargar(new BigDecimal("-10.00"))),
+        () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
+    );
+}
 }
