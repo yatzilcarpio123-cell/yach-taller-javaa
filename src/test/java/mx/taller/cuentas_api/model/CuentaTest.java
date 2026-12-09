@@ -50,4 +50,11 @@ void saldoInicialNegativo() {
     assertThrows(MontoInvalidoException.class,
         () -> new Cuenta("1000000000", "Ana López", new BigDecimal("-0.01")));
 }
+
+@Test
+@DisplayName("abonar aumenta el saldo cuando el monto es positivo")
+void abonarAumentaElSaldo() {
+    cuenta.abonar(new BigDecimal("50.00"));
+    assertEquals(0, new BigDecimal("150.00").compareTo(cuenta.getSaldo()));
+}
 }
