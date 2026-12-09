@@ -36,5 +36,6 @@ public void abonar(BigDecimal monto) {
 }
 
 public void cargar(BigDecimal monto) {
+    this.saldo = this.saldo.subtract(monto);
 }
 }
