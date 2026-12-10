@@ -43,12 +43,16 @@ public void abonar(BigDecimal monto) {
 }
 
 public void cargar(BigDecimal monto) {
+    if (this.estatus == EstatusCuenta.BLOQUEADA) {
+        throw new CuentaBloqueadaException("La cuenta está bloqueada y no acepta cargos");
+    }
     MontoUtil.validarPositivo(monto);
     if (monto.compareTo(this.saldo) > 0) {
         throw new SaldoInsuficienteException("Saldo insuficiente para realizar el cargo");
     }
     this.saldo = this.saldo.subtract(monto);
 }
+
 public void bloquear() {
     this.estatus = EstatusCuenta.BLOQUEADA;
 }
