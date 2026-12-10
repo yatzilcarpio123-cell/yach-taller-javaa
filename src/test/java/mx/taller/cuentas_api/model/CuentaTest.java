@@ -127,4 +127,14 @@ void abonarEnCuentaBloqueadaLanzaExcepcion() {
         () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
     );
     }   
+
+@Test
+@DisplayName("cargar en cuenta bloqueada lanza CuentaBloqueadaException y no cambia el saldo")
+void cargarEnCuentaBloqueadaLanzaExcepcion() {
+    cuenta.bloquear();
+    assertAll(
+        () -> assertThrows(CuentaBloqueadaException.class, () -> cuenta.cargar(new BigDecimal("30.00"))),
+        () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
+    );
+}
 }
