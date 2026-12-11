@@ -145,4 +145,16 @@ void cargarEnCuentaBloqueadaLanzaExcepcion() {
         cuenta.actualizarTitular("Ana María López");
         assertEquals("Ana María López", cuenta.getTitular());
     }
+
+    @Test
+    @DisplayName("Ciclo 15 (R1): actualizarTitular no acepta titular nulo o vacío")
+    void actualizarTitularNoAceptaNuloOVacio() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+
+        assertAll(
+            () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular(null)),
+            () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular("   ")),
+            () -> assertEquals("Ana López", cuenta.getTitular())
+        );
+    }
 }
