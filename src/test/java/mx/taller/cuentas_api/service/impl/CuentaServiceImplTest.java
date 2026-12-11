@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
+import java.util.List;
 
 @ExtendWith(MockitoExtension.class)
 class CuentaServiceImplTest {
@@ -74,5 +75,17 @@ class CuentaServiceImplTest {
 
         assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.consultar(99L));
         verify(cuentaRepository).findById(99L);
+    }
+    @Test
+    @DisplayName("P4: listar devuelve todas las cuentas del repositorio")
+    void listarDebeDevolverTodasLasCuentas() {
+        Cuenta c1 = new Cuenta("1000000001", "Ana López", new BigDecimal("100.00"));
+        Cuenta c2 = new Cuenta("1000000002", "Luis Pérez", new BigDecimal("250.00"));
+        when(cuentaRepository.findAll()).thenReturn(List.of(c1, c2));
+
+        List<Cuenta> resultado = cuentaService.listar();
+
+        assertEquals(2, resultado.size());
+        verify(cuentaRepository).findAll();
     }
 }
