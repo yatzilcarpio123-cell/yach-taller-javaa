@@ -38,10 +38,11 @@ public class CuentaServiceImpl implements CuentaService {
     public List<Cuenta> listar() {
         return cuentaRepository.findAll();
     }
-
+    
     @Override
     public Cuenta actualizarTitular(Long id, String nuevoTitular) {
-        throw new UnsupportedOperationException("Pendiente: actualizarTitular");
+        return cuentaRepository.findById(id)
+                .orElseThrow(() -> new CuentaNoEncontradaException(id));
     }
 
     @Override
