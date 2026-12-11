@@ -60,7 +60,14 @@ public void bloquear() {
 public void desbloquear() {
     this.estatus = EstatusCuenta.ACTIVA;
 }
-public void actualizarTitular(String nuevoTitular) {
+private void validarTitular(String titular) {
+        if (titular == null || titular.isBlank()) {
+            throw new DatoInvalidoException("El titular es obligatorio");
+        }
+    }
+
+    public void actualizarTitular(String nuevoTitular) {
+        validarTitular(nuevoTitular);
         this.titular = nuevoTitular;
     }
 
