@@ -40,4 +40,10 @@ public class CuentaResource {
                 .entity(nueva)
                 .build();
     }
+
+    @PUT
+    @Path("/{id}")
+    public Response actualizarTitular(@PathParam("id") Long id, CuentaRequestDto dto) {
+        return Response.ok(cuentaService.actualizarTitular(id, dto.getTitular())).build();
+    }
 }
