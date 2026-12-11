@@ -96,4 +96,18 @@ class CuentaServiceImplTest {
         assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.actualizarTitular(99L, "Ana María López"));
         verify(cuentaRepository, never()).save(any(Cuenta.class));
     }
+
+    @Test
+    @DisplayName("P6: actualizarTitular cambia el titular de la cuenta existente y la guarda")
+    void actualizarTitularDebeCambiarYGuardarCuenta() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+        when(cuentaRepository.save(cuenta)).thenReturn(cuenta);
+
+        Cuenta resultado = cuentaService.actualizarTitular(1L, "Ana María López");
+
+        assertEquals("Ana María López", resultado.getTitular());
+        verify(cuentaRepository).save(cuenta);
+    }
 }
