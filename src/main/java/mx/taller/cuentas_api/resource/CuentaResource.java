@@ -22,4 +22,10 @@ public class CuentaResource {
     public Response listar() {
         return Response.ok(cuentaService.listar()).build();
     }
+
+    @GET
+    @Path("/{id}")
+    public Response consultar(@PathParam("id") Long id) {
+        return Response.ok(cuentaService.consultar(id)).build();
+    }
 }
