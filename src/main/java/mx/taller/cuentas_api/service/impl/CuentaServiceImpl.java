@@ -28,9 +28,8 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public Cuenta consultar(Long id) {
-        throw new UnsupportedOperationException("Pendiente: consultar");
+        return cuentaRepository.findById(id).orElse(null);
     }
-
     @Override
     public List<Cuenta> listar() {
         throw new UnsupportedOperationException("Pendiente: listar");
