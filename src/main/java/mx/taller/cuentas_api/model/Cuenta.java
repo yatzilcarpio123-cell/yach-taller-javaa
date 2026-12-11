@@ -60,6 +60,8 @@ public void bloquear() {
 public void desbloquear() {
     this.estatus = EstatusCuenta.ACTIVA;
 }
-
+public void actualizarTitular(String nuevoTitular) {
+        this.titular = nuevoTitular;
+    }
 
 }
