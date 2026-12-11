@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.doThrow;
 
 import java.math.BigDecimal;
 import mx.taller.cuentas_api.model.Cuenta;
@@ -143,5 +144,16 @@ class CuentaServiceImplTest {
 
         assertThrows(CuentaConSaldoException.class, () -> cuentaService.cerrar(1L));
         verify(cuentaRepository, never()).deleteById(anyLong());
+    }
+
+    @Test
+    @DisplayName("P10: si el repositorio falla al borrar, la excepción se propaga")
+    void cerrarPropagaExcepcionSiRepositorioFalla() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", BigDecimal.ZERO);
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+        doThrow(new IllegalStateException("Error al eliminar")).when(cuentaRepository).deleteById(1L);
+
+        assertThrows(IllegalStateException.class, () -> cuentaService.cerrar(1L));
     }
 }
