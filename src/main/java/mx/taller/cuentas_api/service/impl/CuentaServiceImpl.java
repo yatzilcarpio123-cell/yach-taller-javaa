@@ -47,10 +47,11 @@ public class CuentaServiceImpl implements CuentaService {
         return cuentaRepository.save(cuenta);
     }
 
-    @Override
+   @Override
     public void cerrar(Long id) {
         cuentaRepository.findById(id)
                 .orElseThrow(() -> new CuentaNoEncontradaException(id));
+        cuentaRepository.deleteById(id);
     }
 
     
