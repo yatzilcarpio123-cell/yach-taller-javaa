@@ -33,10 +33,10 @@ public class CuentaServiceImpl implements CuentaService {
         return cuentaRepository.findById(id)
                 .orElseThrow(() -> new CuentaNoEncontradaException(id));
     } 
-    
+
     @Override
     public List<Cuenta> listar() {
-        throw new UnsupportedOperationException("Pendiente: listar");
+        return cuentaRepository.findAll();
     }
 
     @Override
@@ -48,4 +48,6 @@ public class CuentaServiceImpl implements CuentaService {
     public void cerrar(Long id) {
         throw new UnsupportedOperationException("Pendiente: cerrar");
     }
+
+    
 }
