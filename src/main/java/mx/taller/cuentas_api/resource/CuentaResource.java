@@ -46,4 +46,11 @@ public class CuentaResource {
     public Response actualizarTitular(@PathParam("id") Long id, CuentaRequestDto dto) {
         return Response.ok(cuentaService.actualizarTitular(id, dto.getTitular())).build();
     }
+
+    @DELETE
+    @Path("/{id}")
+    public Response cerrar(@PathParam("id") Long id) {
+        cuentaService.cerrar(id);
+        return Response.noContent().build();
+    }
 }
