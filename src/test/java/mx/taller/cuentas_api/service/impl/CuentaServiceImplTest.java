@@ -120,4 +120,16 @@ class CuentaServiceImplTest {
         assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.cerrar(99L));
         verify(cuentaRepository, never()).deleteById(anyLong());
     }
+
+    @Test
+    @DisplayName("P8: cerrar una cuenta con saldo cero la elimina del repositorio")
+    void cerrarCuentaConSaldoCeroLaElimina() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", BigDecimal.ZERO);
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+
+        cuentaService.cerrar(1L);
+
+        verify(cuentaRepository).deleteById(1L);
+    }
 }
