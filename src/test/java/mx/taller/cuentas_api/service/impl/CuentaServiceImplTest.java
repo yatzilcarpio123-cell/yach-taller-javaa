@@ -17,6 +17,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import static org.junit.jupiter.api.Assertions.assertSame;
+import java.util.Optional;
+
 @ExtendWith(MockitoExtension.class)
 class CuentaServiceImplTest {
 
@@ -48,5 +51,17 @@ class CuentaServiceImplTest {
         );
         verify(numeroCuentaService).siguiente();
         verify(cuentaRepository).save(any(Cuenta.class));
+    }
+    @Test
+    @DisplayName("P2: consultar devuelve la cuenta cuando existe")
+    void consultarDebeDevolverCuentaCuandoExiste() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+
+        Cuenta resultado = cuentaService.consultar(1L);
+
+        assertSame(cuenta, resultado);
+        verify(cuentaRepository).findById(1L);
     }
 }
