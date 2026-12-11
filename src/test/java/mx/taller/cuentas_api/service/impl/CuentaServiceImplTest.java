@@ -22,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 import java.util.List;
 import static org.mockito.ArgumentMatchers.anyLong;
+import mx.taller.cuentas_api.exception.CuentaConSaldoException;
 
 @ExtendWith(MockitoExtension.class)
 class CuentaServiceImplTest {
@@ -131,5 +132,16 @@ class CuentaServiceImplTest {
         cuentaService.cerrar(1L);
 
         verify(cuentaRepository).deleteById(1L);
+    }
+
+    @Test
+    @DisplayName("P9 (R6): cerrar una cuenta con saldo mayor que cero lanza CuentaConSaldoException y no borra")
+    void cerrarCuentaConSaldoPositivoLanzaExcepcion() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+
+        assertThrows(CuentaConSaldoException.class, () -> cuentaService.cerrar(1L));
+        verify(cuentaRepository, never()).deleteById(anyLong());
     }
 }
