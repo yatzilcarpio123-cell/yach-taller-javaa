@@ -137,4 +137,12 @@ void cargarEnCuentaBloqueadaLanzaExcepcion() {
         () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()))
     );
 }
+
+@Test
+    @DisplayName("Ciclo 14: actualizarTitular cambia el titular")
+    void actualizarTitularCambiaElTitular() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        cuenta.actualizarTitular("Ana María López");
+        assertEquals("Ana María López", cuenta.getTitular());
+    }
 }
